@@ -18,32 +18,44 @@ It uses a Queue data structure (FIFO).
 
 ### BFS Algorithm
 
-1. Create an empty queue.
-2. Mark all vertices as unvisited.
-3. Mark the starting vertex as visited.
-4. Insert the starting vertex into the queue.
-5. While the queue is not empty:
-   - Remove the front vertex.
-   - Visit and display it.
-   - Add all its unvisited neighbours to the queue.
-   - Mark those neighbours as visited.
-6. Stop when the queue becomes empty.
+```text
+ALGORITHM BFS(Graph, Start)
 
+1. Create an empty queue Q.
+2. Create a visited array and mark all vertices
+   as unvisited.
+3. Mark Start as visited.
+4. Insert Start into Q.
+
+5. WHILE Q is not empty:
+      a. Remove the front vertex from Q.
+      b. Display the removed vertex.
+      c. FOR each neighbour of the removed vertex:
+            IF neighbour is not visited:
+                i. Mark neighbour as visited.
+                ii. Insert neighbour into Q.
+6. END WHILE.
+
+END BFS
+```
 ## 3. Depth-First Search (DFS)
-
-DFS is a graph traversal algorithm that explores as deeply as possible along a path before backtracking.
-
-It uses a Stack (LIFO) or recursion.
 
 ### DFS Algorithm
 
-1. Mark the starting vertex as visited.
-2. Display the vertex.
-3. Visit an unvisited neighbouring vertex recursively.
-4. Continue until no unvisited neighbours remain.
-5. Backtrack and explore other unvisited neighbours.
-6. Stop when all reachable vertices have been visited.
+```text
+ALGORITHM DFS(Graph, Vertex)
 
+1. Mark Vertex as visited.
+2. Display Vertex.
+
+3. FOR each neighbour of Vertex:
+      IF neighbour is not visited:
+          Call DFS(Graph, neighbour).
+
+4. END FOR.
+
+END DFS
+```
 ## 4. Implementation
 
 The program uses:
@@ -56,18 +68,7 @@ The program uses:
 
 The graph is undirected.
 
-## 5. Time and Space Complexity
-
-| Algorithm | Time Complexity | Space Complexity |
-|---|---|---|
-| BFS | O(V + E) | O(V) |
-| DFS | O(V + E) | O(V) |
-
-Where:
-- V represents the number of vertices.
-- E represents the number of edges.
-
-## 6. Compilation and Execution
+## 5. Compilation and Execution
 
 Compile the program:
 
@@ -81,14 +82,8 @@ Run the program:
 ./bfs_dfs
 ```
 
-## 7. Sample Output
 
-```text
-BFS Traversal: 0 1 2 3 4 5
-DFS Traversal: 0 1 3 4 2 5
-```
-
-## 8. Conclusion
+## 6. Conclusion
 
 BFS and DFS are essential graph traversal algorithms.
 
